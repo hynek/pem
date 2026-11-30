@@ -54,13 +54,20 @@ docs = [
     "sphinx-notfound-page",
 ]
 docs-serve = [{ include-group = "docs" }, "watchfiles"]
-types = ["mypy", "twisted", "types-pyOpenSSL"]
+typing = ["twisted", "types-pyOpenSSL"]
+mypy = [{ include-group = "typing" }, "mypy"]
+pyright = [{ include-group = "typing" }, "pyright"]
+ty = [{ include-group = "typing" }, "ty>=0.0.21"]
+pyrefly = [{ include-group = "typing" }, "pyrefly"]
 lint = ["prek", "ruff"]
 tox = ["tox>=4.51.1", "tox-uv-bare"]
 dev = [
     { include-group = "tests" },
     { include-group = "twisted" },
-    { include-group = "types" },
+    { include-group = "mypy" },
+    { include-group = "pyright" },
+    { include-group = "ty" },
+    { include-group = "pyrefly" },
     { include-group = "lint" },
     { include-group = "tox" },
 ]
@@ -126,9 +133,19 @@ ignore_missing_imports = true
 module = "tests.*"
 ignore_errors = true
 
-[[tool.mypy.overrides]]
-module = "tests.typing.*"
-ignore_errors = false
+
+[[tool.ty.overrides]]
+rules.all = "ignore"
+include = ["tests"]
+
+
+[tool.pyright]
+ignore = ["tests"]
+
+
+[tool.pyrefly]
+project-includes = ["src", "typing_tests"]
+project-excludes = ["tests"]
 
 
 [tool.hatch.metadata.hooks.fancy-pypi-readme]
