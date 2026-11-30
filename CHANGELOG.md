@@ -33,6 +33,7 @@ You can find our backwards-compatibility policy [here](https://github.com/hynek/
 
 - `pem.parse()` doesn't use a single regular expression to match whole PEM objects anymore.
   That makes parsing time linear with the input size without needing extra memory for large objects.
+  [#145](https://github.com/hynek/pem/issues/145)
 
 
 ## [23.1.0](https://github.com/hynek/pem/compare/21.2.0...23.1.0) - 2023-06-21
