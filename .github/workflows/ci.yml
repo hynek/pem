@@ -10,8 +10,7 @@ on:
 
 env:
   FORCE_COLOR: "1"
-  PIP_DISABLE_PIP_VERSION_CHECK: "1"
-  PIP_NO_PYTHON_VERSION_WARNING: "1"
+  UV_LOCKED: "1" # Crash loudly on uv.lock vs pyproject.toml inconsistencies
 
 permissions: {}
 
@@ -21,11 +20,11 @@ jobs:
     runs-on: ubuntu-latest
 
     steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/checkout@v7.0.1
         with:
           fetch-depth: 0
           persist-credentials: false
-      - uses: hynek/build-and-inspect-python-package@67230f7b8410ae0052b39c1efc89d89fff43ff10 # v3.0.2
+      - uses: hynek/build-and-inspect-python-package@v3.0.2
         id: baipp
 
     outputs:
@@ -48,33 +47,33 @@ jobs:
 
     steps:
       - name: Download pre-built packages
-        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        uses: actions/download-artifact@v8.0.2
         with:
           name: Packages
           path: dist
       - run: |
           tar xf dist/*.tar.gz --strip-components=1
           rm -rf src
-      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+      - uses: actions/setup-python@v7.1.0
         with:
           python-version: ${{ matrix.python-version }}
           allow-prereleases: true
-      - uses: hynek/setup-cached-uv@34e35d30f1ebc7421a5cc733bca38dcc62603960 # v2.6.0
+      - uses: hynek/setup-cached-uv@v2.6.0
 
       - run: >
-          uvx --with=tox-uv
+          uv run --only-group tox
           tox run
           --installpkg dist/*.whl
           -e mypy-api
 
       - run: >
-          uvx --with=tox-uv
+          uv run --only-group tox
           tox run
           --installpkg dist/*.whl
           -f ${PYTHON}
 
       - name: Upload coverage data
-        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        uses: actions/upload-artifact@v7.0.2
         with:
           name: coverage-data-${{ matrix.python-version }}
           path: .coverage.*
@@ -87,37 +86,35 @@ jobs:
 
     steps:
       - name: Download pre-built packages
-        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        uses: actions/download-artifact@v8.0.2
         with:
           name: Packages
           path: dist
       - run: tar xf dist/*.tar.gz --strip-components=1
-      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+      - uses: actions/setup-python@v7.1.0
         with:
-          python-version-file: .python-version-default
-      - uses: hynek/setup-cached-uv@34e35d30f1ebc7421a5cc733bca38dcc62603960 # v2.6.0
+          python-version-file: .python-version
+      - uses: hynek/setup-cached-uv@v2.6.0
 
       - name: Download coverage data
-        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        uses: actions/download-artifact@v8.0.2
         with:
           pattern: coverage-data-*
           merge-multiple: true
 
       - name: Combine coverage and fail if it's <100%.
         run: |
-          uv tool install coverage
-
-          coverage combine
-          coverage html --skip-covered --skip-empty
+          uv run --only-group cov coverage combine
+          uv run --only-group cov coverage html --skip-covered --skip-empty
 
           # Report and write to summary.
-          coverage report --format=markdown >> $GITHUB_STEP_SUMMARY
+          uv run --only-group cov coverage report --format=markdown >> $GITHUB_STEP_SUMMARY
 
           # Report again and fail if under 100%.
-          coverage report --fail-under=100
+          uv run --only-group cov coverage report --fail-under=100
 
       - name: Upload HTML report if check failed.
-        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        uses: actions/upload-artifact@v7.0.2
         with:
           name: html-report
           path: htmlcov
@@ -130,19 +127,19 @@ jobs:
 
     steps:
       - name: Download pre-built packages
-        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        uses: actions/download-artifact@v8.0.2
         with:
           name: Packages
           path: dist
       - run: tar xf dist/*.tar.gz --strip-components=1
-      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+      - uses: actions/setup-python@v7.1.0
         with:
-          python-version-file: .python-version-default
+          python-version-file: .python-version
           allow-prereleases: true
-      - uses: hynek/setup-cached-uv@34e35d30f1ebc7421a5cc733bca38dcc62603960 # v2.6.0
+      - uses: hynek/setup-cached-uv@v2.6.0
 
       - run: >
-          uvx --with=tox-uv
+          uv run --only-group tox
           tox run
           -e mypy-pkg
 
@@ -153,20 +150,38 @@ jobs:
 
     steps:
       - name: Download pre-built packages
-        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        uses: actions/download-artifact@v8.0.2
         with:
           name: Packages
           path: dist
       - run: tar xf dist/*.tar.gz --strip-components=1
-      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+      - uses: actions/setup-python@v7.1.0
         with:
-          python-version-file: .python-version-default
-      - uses: hynek/setup-cached-uv@34e35d30f1ebc7421a5cc733bca38dcc62603960 # v2.6.0
+          python-version-file: .python-version
+      - uses: hynek/setup-cached-uv@v2.6.0
 
       - run: >
-          uvx --with=tox-uv
+          uv run --only-group tox
           tox run
           -e docs
+
+  lint:
+    name: Lint repository
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/checkout@v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v7.1.0
+        with:
+          python-version-file: .python-version
+      - uses: hynek/setup-cached-uv@v2.6.0
+
+      - run: >
+          uv run --only-group tox
+          tox run
+          -f lint
 
   install-dev:
     strategy:
@@ -177,15 +192,13 @@ jobs:
     runs-on: ${{ matrix.os }}
 
     steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/checkout@v7.0.1
         with:
           persist-credentials: false
-      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
-        with:
-          python-version-file: .python-version-default
+      - uses: hynek/setup-cached-uv@v2.6.0
 
-      - run: python -Im pip install -e . --group dev
-      - run: python -Ic 'import pem; print(pem.__version__)'
+      - run: uv sync
+      - run: uv run python -Ic 'import pem; print(pem.__version__)'
 
   required-checks-pass:
     name: Ensure everything required is passing for branch protection.
@@ -195,9 +208,10 @@ jobs:
       - coverage
       - docs
       - install-dev
+      - lint
 
     steps:
       - name: Decide whether the needed jobs succeeded or failed
-        uses: re-actors/alls-green@b5b5b37504aa4183270bd3d855c52a67f212be35  # v1.3.0
+        uses: re-actors/alls-green@v1.3.0
         with:
           jobs: ${{ toJSON(needs) }}

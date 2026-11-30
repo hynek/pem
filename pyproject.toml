@@ -31,11 +31,39 @@ Funding = "https://github.com/sponsors/hynek"
 Tidelift = "https://tidelift.com/?utm_source=lifter&utm_medium=referral&utm_campaign=hynek"
 
 
+[tool.uv]
+# Dependency cooldown
+exclude-newer = "1 week"
+
+
 [dependency-groups]
-tests = ["coverage[toml]>=5.0.2", "pytest", "certifi", "pretend", "pyopenssl"]
-docs = ["sphinx", "furo", "myst-parser", "sphinx-notfound-page", "twisted[tls]"]
+cov = ["coverage[toml]>=5.0.2"]
+tests = [
+    { include-group = "cov" },
+    "certifi",
+    "pretend",
+    "pyopenssl",
+    "pytest",
+]
+twisted = ["twisted[tls]"]
+docs = [
+    { include-group = "twisted" },
+    "furo",
+    "myst-parser",
+    "sphinx",
+    "sphinx-notfound-page",
+]
+docs-serve = [{ include-group = "docs" }, "watchfiles"]
 types = ["mypy", "twisted", "types-pyOpenSSL"]
-dev = [{ include-group = "tests" }, { include-group = "types" }, "twisted[tls]"]
+lint = ["prek", "ruff"]
+tox = ["tox>=4.51.1", "tox-uv-bare"]
+dev = [
+    { include-group = "tests" },
+    { include-group = "twisted" },
+    { include-group = "types" },
+    { include-group = "lint" },
+    { include-group = "tox" },
+]
 
 
 [tool.hatch.version]

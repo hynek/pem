@@ -19,4 +19,4 @@ build:
 
     build:
       html:
-        - uvx --with tox-uv tox run -e docs -- $READTHEDOCS_OUTPUT
+        - uv run --locked --only-group tox tox run -e docs -- $READTHEDOCS_OUTPUT
