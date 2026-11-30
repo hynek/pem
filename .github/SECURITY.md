@@ -11,5 +11,9 @@ Whenever there is a need to break compatibility, it is announced [in the changel
 
 ## Reporting a Vulnerability
 
+> [!CAUTION]
+> *pem* is an offline tool for parsing trusted inputs.
+> Do not bother opening security advisories for ReDoS or similar performance issues; they will be closed swiftly.
+
 To report a security vulnerability, please use the [Tidelift security contact](https://tidelift.com/security).
 Tidelift will coordinate the fix and disclosure.
