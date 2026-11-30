@@ -97,6 +97,10 @@ But don't be afraid to open half-finished PRs and ask questions if something is 
     [#2](https://github.com/hynek/pem/pull/2)
   ```
 
+- The changelog follows the [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) standard.
+  Add the best-fitting section if it's missing for the current release.
+  We use the following order: `Security`, `Removed`, `Deprecated`, `Added`, `Changed`, `Fixed`.
+
 
 ## Local Development Environment
 
