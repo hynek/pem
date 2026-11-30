@@ -42,7 +42,7 @@ But don't be afraid to open half-finished PRs and ask questions if something is 
   We follow CalVer, so the next version will be the current with with the middle number incremented (e.g. `23.1.0` -> `23.2.0`).
 
 - We use [Ruff] to sort our imports and format our code with a line length of 79 characters.
-  As long as you run our full [*tox*] suite before committing, or install our [*pre-commit*] hooks, you won't have to spend any time on formatting your code at all.
+  As long as you run our full [*tox*] suite before committing, you won't have to spend any time on formatting your code at all.
   If you don't, CI will catch it for you -- but that seems like a waste of your time!
 
 
@@ -107,13 +107,17 @@ But don't be afraid to open half-finished PRs and ask questions if something is 
 You can (and should) run our test suite using [*tox*].
 However, you’ll probably want a more traditional environment as well.
 
-First, create a [virtual environment](https://virtualenv.pypa.io/) so you don't break your system-wide Python installation.
-We recommend using the Python version from the `.python-version-default` file in the project's root directory.
+We recommend using the Python version from the `.python-version` file in the project's root directory, because that's the one that is used in the CI by default, too.
 
-If you're using [*direnv*](https://direnv.net), you can automate the creation of a virtual environment with the correct Python version by adding the following `.envrc` to the project root:
+We use a fully-locked development environment based on [*uv*](https://docs.astral.sh/uv/) and a checked-in `uv.lock`, so the easiest way to get started is to [install *uv*] and run `uv run pytest` to run the tests immediately.
+
+If you'd like a traditional virtual environment, run `uv sync` and it will create one named `.venv` with the correct Python version and all the dependencies installed – including *tox*.
+
+If you're using [*direnv*](https://direnv.net), you can automate the creation and activation of the project's virtual environment with the correct Python version by adding the following `.envrc` to the project root:
 
 ```bash
-layout python python$(cat .python-version-default)
+uv sync
+. .venv/bin/activate
 ```
 
 [Create a fork](https://github.com/hynek/pem/fork) of the *pem* repository and clone it:
@@ -134,21 +138,14 @@ $ git clone https://github.com/YOU/pem.git
 >   Yes, you can work on `main` in your fork and submit pull requests.
 >   But this will *inevitably* lead to you not being able to synchronize your fork with upstream and having to start over.
 
-Change into the newly created directory and after activating a virtual environment, install an editable version of *pem* along with its development requirements:
+Change into the newly created directory and run the tests:
 
-```bash
-cd pem
-python -Im pip install --upgrade pip  # dependency groups require Pip 25.1+
-python -Im pip install -e . --group dev
+```console
+$ cd pem
+$ uv run pytest
 ```
 
-At this point,
-
-```bash
-$ python -Im pytest
-```
-
-should work.
+If you change dependencies in `pyproject.toml`, run `uv lock` and add the updated `uv.lock` to your pull request.
 
 When working on the documentation, use:
 
@@ -203,3 +200,4 @@ Thank you for considering contributing to *pem*!
 [semantic newlines]: https://rhodesmill.org/brandon/2012/one-sentence-per-line/
 [*tox*]: https://tox.readthedocs.io/
 [Ruff]: https://github.com/astral-sh/ruff
+[install *uv*]: https://docs.astral.sh/uv/getting-started/installation/
