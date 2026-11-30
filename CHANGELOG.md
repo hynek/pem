@@ -33,6 +33,9 @@ You can find our backwards-compatibility policy [here](https://github.com/hynek/
 
 - `pem.parse()` doesn't use a single regular expression to match whole PEM objects anymore.
   That makes parsing time linear with the input size without needing extra memory for large objects.
+
+  The prefixes `-----BEGIN` and `---- BEGIN`, each followed by a space, must not appear inside a PEM body or header value.
+  If `pem.parse()` finds either prefix there, it drops the current object.
   [#145](https://github.com/hynek/pem/issues/145)
 
 
