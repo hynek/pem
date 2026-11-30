@@ -115,7 +115,7 @@ jobs:
         if: ${{ failure() }}
 
   typing:
-    name: Check public types
+    name: Type-check package & API
     runs-on: ubuntu-latest
     needs: build-package
 
