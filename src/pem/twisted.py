@@ -91,7 +91,7 @@ def certificateOptionsFromPEMs(
         extraCertChain=[
             chain.original for chain in certificatesByFingerprint.values()
         ],
-        **kw,  # type: ignore[arg-type]
+        **kw,  # type: ignore[arg-type]  # ty: ignore[invalid-argument-type]
     )
 
 

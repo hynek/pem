@@ -24,7 +24,7 @@ class AbstractPEMObject(metaclass=ABCMeta):
     Base class for parsed objects.
     """
 
-    _patterns: ClassVar[tuple[bytes, ...]] = NotImplemented
+    _patterns: ClassVar[tuple[bytes, ...]] = ()
 
     _pem_bytes: bytes
 
@@ -58,9 +58,6 @@ class AbstractPEMObject(metaclass=ABCMeta):
         return hash(self._pem_bytes)
 
     def __init_subclass__(cls) -> None:
-        if cls._patterns is NotImplemented:
-            return
-
         for pattern in cls._patterns:
             _PEM_TO_CLASS[pattern] = cls
 

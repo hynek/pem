@@ -33,7 +33,7 @@ jobs:
       supported-python-versions: ${{ steps.baipp.outputs.supported_python_classifiers_json_array }}
 
   tests:
-    name: Tests & Mypy API on ${{ matrix.python-version }}
+    name: Tests on ${{ matrix.python-version }}
     runs-on: ubuntu-latest
     needs: build-package
 
@@ -59,12 +59,6 @@ jobs:
           python-version: ${{ matrix.python-version }}
           allow-prereleases: true
       - uses: hynek/setup-cached-uv@v2.6.0
-
-      - run: >
-          uv run --only-group tox
-          tox run
-          --installpkg dist/*.whl
-          -e mypy-api
 
       - run: >
           uv run --only-group tox
@@ -120,8 +114,8 @@ jobs:
           path: htmlcov
         if: ${{ failure() }}
 
-  mypy:
-    name: Mypy Codebase
+  typing:
+    name: Type-check package & API
     runs-on: ubuntu-latest
     needs: build-package
 
@@ -135,13 +129,13 @@ jobs:
       - uses: actions/setup-python@v7.1.0
         with:
           python-version-file: .python-version
-          allow-prereleases: true
       - uses: hynek/setup-cached-uv@v2.6.0
 
       - run: >
           uv run --only-group tox
           tox run
-          -e mypy-pkg
+          --installpkg dist/*.whl
+          -f typing
 
   docs:
     name: Build docs & run doctests
@@ -209,6 +203,7 @@ jobs:
       - docs
       - install-dev
       - lint
+      - typing
 
     steps:
       - name: Decide whether the needed jobs succeeded or failed

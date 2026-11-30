@@ -5,6 +5,7 @@ This is just a friendly reminder about the most common mistakes.  Please make su
 If an item doesn't apply to your pull request, **check it anyway** to make it apparent that there's nothing left to do.
 
 - [ ] Added **tests** for changed code.
+- [ ] **New APIs** are added to our typing tests at <https://github.com/hynek/pem/blob/main/typing_tests/>.
 - [ ] Updated **documentation** for changed code.
     - [ ] New functions/classes have to be added to `docs/api.rst` by hand.
     - [ ] Changed/added classes/methods/functions have appropriate `versionadded`, `versionchanged`, or `deprecated` [directives](http://www.sphinx-doc.org/en/stable/markup/para.html#directive-versionadded).
