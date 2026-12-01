@@ -16,3 +16,5 @@ Whenever there is a need to break compatibility, it is announced [in the changel
 > Do not bother opening security advisories for ReDoS or similar performance issues; they will be closed swiftly.
 
 If you think you found a vulnerability, please use [GitHub's security advisory form](https://github.com/hynek/pem/security/advisories/new), or email Hynek Schlawack at <hs@ox.cx>.
+
+If you submit AI slop, you will be permanently blocked.
