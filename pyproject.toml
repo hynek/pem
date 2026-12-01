@@ -43,7 +43,7 @@ tests = [
     "certifi",
     "pretend",
     "pyopenssl",
-    "pytest",
+    "pytest>=9",
 ]
 twisted = ["twisted[tls]"]
 docs = [
@@ -78,10 +78,10 @@ source = "vcs"
 raw-options = { local_scheme = "no-local-version" }
 
 
-[tool.pytest.ini_options]
-addopts = ["-ra", "--strict-markers", "--strict-config"]
-testpaths = "tests"
-xfail_strict = true
+[tool.pytest]
+strict = true
+testpaths = ["tests"]
+addopts = ["-ra"]
 filterwarnings = ["once::Warning"]
 
 
@@ -91,15 +91,12 @@ branch = true
 source = ["pem"]
 
 [tool.coverage.paths]
-source = ["src", ".tox/3.*/**/site-packages"]
+source = ["src", ".tox/3.*-tests*/**/site-packages"]
 
 [tool.coverage.report]
 show_missing = true
 skip_covered = true
-exclude_lines = [
-    # a more strict default pragma
-    "\\# pragma: no cover\\b",
-
+exclude_also = [
     # allow defensive code
     "^\\s*raise AssertionError\\b",
     "^\\s*raise NotImplementedError\\b",
@@ -107,9 +104,6 @@ exclude_lines = [
     "^\\s*raise$",
 
     # typing-related code
-    "^if (False|TYPE_CHECKING):",
-    ": \\.\\.\\.(\\s*#.*)?$",
-    "^ +\\.\\.\\.$",
     "-> ['\"]?NoReturn['\"]?:",
 ]
 

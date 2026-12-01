@@ -68,7 +68,7 @@ jobs:
           uv run --only-group tox
           tox run
           --installpkg dist/*.whl
-          -f ${PYTHON}
+          -f ${PYTHON}-tests
 
       - name: Upload coverage data
         uses: actions/upload-artifact@v7.0.2

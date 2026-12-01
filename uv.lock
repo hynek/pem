@@ -1586,7 +1586,7 @@ dev = [
     { name = "pyopenssl" },
     { name = "pyrefly" },
     { name = "pyright" },
-    { name = "pytest" },
+    { name = "pytest", specifier = ">=9" },
     { name = "ruff" },
     { name = "tox", specifier = ">=4.51.1" },
     { name = "tox-uv-bare" },
@@ -1634,7 +1634,7 @@ tests = [
     { name = "coverage", extras = ["toml"], specifier = ">=5.0.2" },
     { name = "pretend" },
     { name = "pyopenssl" },
-    { name = "pytest" },
+    { name = "pytest", specifier = ">=9" },
 ]
 tox = [
     { name = "tox", specifier = ">=4.51.1" },
