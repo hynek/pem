@@ -8,6 +8,10 @@ on:
   pull_request:
   workflow_dispatch:
 
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
 env:
   FORCE_COLOR: "1"
   UV_LOCKED: "1" # Crash loudly on uv.lock vs pyproject.toml inconsistencies
@@ -75,6 +79,7 @@ jobs:
           if-no-files-found: ignore
 
   coverage:
+    name: Ensure 100% test coverage
     runs-on: ubuntu-latest
     needs: tests
 

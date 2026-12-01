@@ -1,39 +1,33 @@
+---
 # https://github.com/woodruffw/zizmor
-name: Zizmor
+name: Zizmor 🌈
 
 on:
   push:
     branches: ["main"]
   pull_request:
-    branches: ["*"]
+    branches: ["**"]
 
-permissions:
-  contents: read
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
 
+permissions: {}
 
 jobs:
   zizmor:
-    name: Zizmor latest via PyPI
+    name: Run zizmor 🌈
     runs-on: ubuntu-slim
     permissions:
-      security-events: write
+      security-events: write # Required for upload-sarif (used by zizmor-action) to upload SARIF files.
     steps:
       - name: Checkout repository
         uses: actions/checkout@v7.0.1
         with:
           persist-credentials: false
-      - uses: hynek/setup-cached-uv@v2.6.0
 
       - name: Run zizmor 🌈
-        run: uvx zizmor --format sarif . > results.sarif
-        env:
-          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-
-      - name: Upload SARIF file
-        uses: github/codeql-action/upload-sarif@v4.39.4
+        uses: zizmorcore/zizmor-action@v0.9.2
         with:
-          # Path to SARIF file relative to the root of the repository
-          sarif_file: results.sarif
-          # Optional category for the results
-          # Used to differentiate multiple results for one commit
-          category: zizmor
+          persona: pedantic
+...
