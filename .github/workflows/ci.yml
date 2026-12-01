@@ -4,7 +4,6 @@ name: CI
 on:
   push:
     branches: [main]
-    tags: ["*"]
   pull_request:
   workflow_dispatch:
 
@@ -76,12 +75,13 @@ jobs:
           name: coverage-data-${{ matrix.python-version }}
           path: .coverage.*
           include-hidden-files: true
-          if-no-files-found: ignore
+          if-no-files-found: error
 
   coverage:
     name: Ensure 100% test coverage
     runs-on: ubuntu-latest
     needs: tests
+    if: always()
 
     steps:
       - name: Download pre-built packages
